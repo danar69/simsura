@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  body {
+    @apply text-ink-900 bg-ink-50;
+  }
+
+  /* Focus ring yang jelas untuk aksesibilitas boomer */
+  *:focus-visible {
+    @apply outline-none ring-4 ring-brand-300/60 ring-offset-2 ring-offset-white rounded-md;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-semibold text-ink-950 tracking-tight;
+  }
+}
+
+@layer components {
+  /* Patterning background halus utk landing/login */
+  .bg-paper {
+    background-color: #fdfbf6;
+    background-image:
+      radial-gradient(at 20% 10%, rgba(249, 130, 10, 0.08) 0px, transparent 50%),
+      radial-gradient(at 80% 90%, rgba(249, 130, 10, 0.06) 0px, transparent 50%);
+  }
+
+  /* Card besar dengan outline, enak dilihat oleh semua usia */
+  .card {
+    @apply bg-white border-2 border-ink-100 rounded-2xl shadow-soft;
+  }
+
+  /* Badge status */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold;
+  }
+  .badge-amber   { @apply bg-amber-50 text-amber-800 border-2 border-amber-200; }
+  .badge-emerald { @apply bg-emerald-50 text-emerald-800 border-2 border-emerald-200; }
+  .badge-rose    { @apply bg-rose-50 text-rose-800 border-2 border-rose-200; }
+  .badge-slate   { @apply bg-slate-100 text-slate-700 border-2 border-slate-200; }
+
+  /* Print untuk PDF */
+  @media print {
+    .no-print { display: none !important; }
+  }
+}
